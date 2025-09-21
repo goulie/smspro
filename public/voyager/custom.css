@@ -1,0 +1,347 @@
+:root {
+    --primary-color: #1565C0;
+    --primary-light: #E3F2FD;
+    --secondary-color: #546E7A;
+    --surface-color: #FFFFFF;
+    --background-color: #F5F5F5;
+    --success-color: #2E7D32;
+    --warning-color: #ED6C02;
+    --info-color: #0277BD;
+    --shadow: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-hover: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--background-color);
+    color: #333;
+    padding: 20px;
+}
+
+
+
+/* .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -15px;
+} */
+
+.col-md-4, .col-md-10, .col-md-2, .col-md-12, .col-xs-12, .col-sm-3, .col-sm-9, .col-sm-12 {
+    padding: 15px;
+}
+
+
+/* Carte moderne */
+/* .cardbox {
+    perspective: 1000px;
+} */
+
+.panel {
+    background: var(--surface-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    transition: all 0.4s ease;
+    overflow: hidden;
+    position: relative;
+    height: 100%;
+}
+
+.panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+}
+
+.panel-default {
+    border: none;
+}
+
+.panel-body {
+    padding: 30px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Icônes avec dégradé */
+.bi {
+    display: inline-block;
+    margin-bottom: 20px;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    transition: all 0.3s ease;
+}
+
+.bi-chat-left-dots-fill {
+    background-image: linear-gradient(135deg, var(--info-color), #03A9F4);
+    font-size: 60px !important;
+}
+
+.bi-send {
+    background-image: linear-gradient(135deg, var(--success-color), #4CAF50);
+    font-size: 60px !important;
+}
+
+.bi-people-fill {
+    background-image: linear-gradient(135deg, var(--warning-color), #FF9800);
+    font-size: 60px !important;
+}
+
+h3 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 10px 0;
+    color: #2c3e50;
+    transition: all 0.3s ease;
+}
+
+.text-muted {
+    color: var(--secondary-color) !important;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Effets au survol */
+.cardbox:hover .panel {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.cardbox:hover .bi {
+    transform: scale(1.15);
+}
+
+.cardbox:hover h3 {
+    color: var(--primary-color);
+}
+
+/* Animation de fond au survol */
+.panel-body::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.cardbox:hover .panel-body::after {
+    opacity: 1;
+}
+
+/* En-têtes de section */
+h1 {
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin-bottom: 0;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+}
+
+.voyager-mail {
+    margin-right: 10px;
+    font-size: 1.5rem;
+}
+
+/* Boutons Material Design */
+.btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2),
+        0 4px 5px 0 rgba(0, 0, 0, 0.14),
+        0 1px 10px 0 rgba(0, 0, 0, 0.12);
+    /* min-width: 64px; */
+    vertical-align: middle;
+    text-align: center;
+    /* width: 100%; */
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0D47A1;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 5px -1px rgba(0, 0, 0, 0.2),
+        0 6px 10px 0 rgba(0, 0, 0, 0.14),
+        0 1px 18px 0 rgba(0, 0, 0, 0.12);
+}
+
+/* Tableaux Material Design */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background-color: var(--surface-color);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.table thead {
+    background-color: var(--primary-light);
+}
+
+.table th {
+    padding: 16px;
+    text-align: left;
+    font-weight: 500;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-light);
+}
+
+.table td {
+    padding: 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.table tbody tr {
+    transition: background-color 0.3s;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(25, 118, 210, 0.04);
+}
+
+.table tfoot {
+    background-color: #f9f9f9;
+}
+
+.table tfoot th {
+    color: var(--secondary-color);
+    font-weight: 400;
+}
+
+/* Badges de statut */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.status-sent {
+    background-color: #E8F5E9;
+    color: var(--success-color);
+}
+
+.status-pending {
+    background-color: #FFF3E0;
+    color: var(--warning-color);
+}
+
+.status-failed {
+    background-color: #FFEBEE;
+    color: #D32F2F;
+}
+
+/* Actions de tableau */
+.table-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.table-btn {
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+}
+
+.table-btn-view {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+}
+
+.table-btn-view:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .col-md-4 {
+        width: 50%;
+    }
+    
+    .col-md-10, .col-md-2 {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .col-md-4 {
+        width: 100%;
+    }
+    
+    .panel-body {
+        padding: 25px 15px;
+    }
+    
+    h3 {
+        font-size: 2.2rem;
+    }
+    
+    .table {
+        display: block;
+        overflow-x: auto;
+    }
+    
+    .btn {
+        padding: 10px 16px;
+        font-size: 0.8125rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px;
+    }
+    
+    .panel-body {
+        padding: 20px 10px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    .table th, .table td {
+        padding: 12px 8px;
+    }
+}
